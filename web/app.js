@@ -68,6 +68,13 @@ function showUpload() {
   const drop = document.getElementById("drop");
   const input = document.getElementById("file");
   input.addEventListener("change", () => input.files[0] && upload(input.files[0]));
+  api("/api/health").then((s) => {
+    const missing = Object.entries(s.models || {}).filter(([, ok]) => !ok)
+      .map(([k]) => (k === "vision_head" ? "face" : "voice"));
+    if (missing.length) drop.before(h("p", { class: "notice" },
+      `The ${missing.join(" and ")} ${missing.length > 1 ? "models are" : "model is"} not trained on this server yet, so `,
+      missing.length > 1 ? "no files can be checked." : missing[0] === "face" ? "images and video faces cannot be checked." : "voices cannot be checked."));
+  }).catch(() => {});
   ["dragenter", "dragover"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("over"); }));
   ["dragleave", "drop"].forEach((e) => drop.addEventListener(e, () => drop.classList.remove("over")));
   drop.addEventListener("drop", (ev) => { ev.preventDefault(); if (ev.dataTransfer.files[0]) upload(ev.dataTransfer.files[0]); });
@@ -149,13 +156,16 @@ async function showAnalysis(id) {
 
 function renderReport(r) {
   const t = r.thresholds;
-  const v = VERDICT[r.verdict];
+  const v = { ...VERDICT[r.verdict] };
   const subject = r.visual?.status === "analyzed" && r.audio?.status !== "analyzed"
     ? (r.media.kind === "image" ? "The face in this image" : "The face in this video")
     : r.audio?.status === "analyzed" && r.visual?.status !== "analyzed"
       ? (r.media.kind === "audio" ? "The voice in this recording" : "The voice in this video")
       : `${SUBJECT[r.media.kind][0].toUpperCase()}${SUBJECT[r.media.kind].slice(1)}`;
-  const headline = `${subject} is ${v.word}`;
+  const failed = [r.visual, r.audio].filter((x) => x && x.status === "failed");
+  const headline = r.p_fake == null && failed.length
+    ? `This check could not be completed`
+    : `${subject} is ${v.word}`;
 
   view.append(h("div", { class: "report-head" },
     h("span", {}, `${r.filename}, ${r.media.kind}${r.media.duration_s ? `, ${secs(r.media.duration_s)}` : ""}`),
@@ -165,7 +175,11 @@ function renderReport(r) {
   const finding = h("section", { class: "finding", style: `--tone: var(${v.tone})` },
     h("h1", {}, headline),
     r.p_fake == null
-      ? h("p", { class: "prob" }, "Neither a face nor enough speech was found, so no score was produced.")
+      ? h("p", { class: "prob" }, failed.length
+          ? failed.map((x) => x.reason).join(" ")
+          : r.media.kind === "image" ? "No face was found, so no score was produced."
+          : r.media.kind === "audio" ? "Not enough speech was found, so no score was produced."
+          : "Neither a face nor enough speech was found, so no score was produced.")
       : h("p", { class: "prob" }, "Estimated probability of manipulation: ", h("strong", { class: "num" }, pct(r.p_fake)),
           r.fusion && r.fusion.method !== "single_modality" ? " after combining face and voice." : "."));
   if (r.p_fake != null) {

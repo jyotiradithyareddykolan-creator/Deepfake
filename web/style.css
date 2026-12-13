@@ -42,7 +42,6 @@ p { max-width: var(--measure); margin: 0.6em 0; }
   padding: 1.1rem clamp(1rem, 5vw, 3.5rem);
   background: var(--ink); color: var(--sheet);
 }
-.brand { font-stretch: 70%; font-weight: 800; font-size: 1.45rem; text-decoration: none; }
 .bar nav { display: flex; gap: 1.6rem; flex-wrap: wrap; }
 .bar nav a { text-decoration: none; color: #c4ccd3; padding-bottom: 2px; border-bottom: 2px solid transparent; }
 .bar nav a:hover { color: var(--sheet); }
@@ -68,6 +67,7 @@ main:focus { outline: none; }
 .drop-main { font-stretch: 78%; font-weight: 700; font-size: 1.5rem; }
 .drop-sub { color: var(--muted); }
 
+.notice { margin-top: 1.6rem; padding: 0.8rem 1rem; background: #f3ead7; border-left: 4px solid var(--review); }
 .status { margin-top: 2rem; background: var(--sheet); padding: 1.4rem 1.6rem; border-left: 6px solid var(--ink); }
 .status-name { font-weight: 650; margin: 0 0 0.8rem; overflow-wrap: anywhere; }
 .steps { list-style: none; display: flex; gap: 0; padding: 0; margin: 0 0 0.8rem; }

@@ -23,7 +23,7 @@ from starlette.concurrency import run_in_threadpool
 from omnimedia.api.jobs import JobManager
 from omnimedia.config import REPO_ROOT, Settings, get_settings
 from omnimedia.media import ALLOWED_EXTENSIONS, MediaError
-from omnimedia.pipeline import Pipeline
+from omnimedia.pipeline import ModelUnavailable, Pipeline
 
 log = logging.getLogger("omnimedia")
 CHUNK = 1 << 20
@@ -52,7 +52,7 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
 
     @app.get("/api/health")
     def health() -> dict:
-        return {"status": "ok"}
+        return {"status": "ok", "models": pipe.model_status()}
 
     @app.get("/api/models")
     def models() -> dict:
@@ -92,6 +92,10 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
             if size == 0:
                 raise HTTPException(400, "Empty file.")
             info = await run_in_threadpool(pipe.validate, dest)
+            pipe.require_models(info.kind)
+        except ModelUnavailable as exc:
+            dest.unlink(missing_ok=True)
+            raise HTTPException(503, str(exc)) from exc
         except MediaError as exc:
             dest.unlink(missing_ok=True)
             raise HTTPException(422, str(exc)) from exc

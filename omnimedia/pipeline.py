@@ -34,6 +34,13 @@ BASE_LIMITATIONS = [
 ]
 
 
+class ModelUnavailable(RuntimeError):
+    """A trained head required for this media type is not installed. Message is safe to show to users."""
+
+
+MODEL_LABELS = {"vision_head": "face", "audio_head": "voice"}
+
+
 class Pipeline:
     def __init__(self, models_dir: Path | None = None) -> None:
         self.settings = get_settings()
@@ -61,8 +68,26 @@ class Pipeline:
                 self._audio = AudioAnalyzer(self.models_dir)
             return self._audio
 
+    def model_status(self) -> dict[str, bool]:
+        root = self.models_dir or self.settings.models_dir
+        return {name: (root / name / "head.npz").exists() and (root / name / "card.json").exists()
+                for name in MODEL_LABELS}
+
+    def require_models(self, kind: str) -> None:
+        """Fail fast (before queueing) when the model a media type depends on has not been trained."""
+        status = self.model_status()
+        needed = {"image": ["vision_head"], "video": ["vision_head"], "audio": ["audio_head"]}[kind]
+        missing = [MODEL_LABELS[n] for n in needed if not status[n]]
+        if missing:
+            raise ModelUnavailable(f"The {missing[0]} model has not been trained on this server yet, so {kind} files "
+                                   "cannot be checked. Run the training scripts in ml/ (see README).")
+
     def warm_up(self) -> None:
-        _ = self.visual, self.audio
+        status = self.model_status()
+        if status["vision_head"]:
+            _ = self.visual
+        if status["audio_head"]:
+            _ = self.audio
 
     def validate(self, path: Path) -> MediaInfo:
         info = probe(path)
@@ -94,16 +119,25 @@ class Pipeline:
                     visual = self.visual.analyze_video(path, out_dir, url_prefix)
             except MediaError as exc:
                 visual = VisualResult(status="failed", reason=str(exc))
+            except FileNotFoundError:
+                log.exception("visual model files missing")
+                visual = VisualResult(status="failed", reason="The face model is not installed on this server.")
             except Exception:
                 log.exception("visual branch failed for %s", analysis_id)
                 visual = VisualResult(status="failed", reason="Internal error in the visual branch.")
 
-        if info.kind == "audio" or (info.kind == "video" and info.has_audio):
+        audio_ready = self.model_status()["audio_head"]
+        if info.kind == "video" and info.has_audio and not audio_ready:
+            audio = AudioResult(status="skipped", reason="The voice model is not installed on this server.")
+        elif info.kind == "audio" or (info.kind == "video" and info.has_audio):
             report_progress("audio")
             try:
                 audio = self.audio.analyze_file(path, out_dir, url_prefix)
             except MediaError as exc:
                 audio = AudioResult(status="failed", reason=str(exc))
+            except FileNotFoundError:
+                log.exception("audio model files missing")
+                audio = AudioResult(status="failed", reason="The voice model is not installed on this server.")
             except Exception:
                 log.exception("audio branch failed for %s", analysis_id)
                 audio = AudioResult(status="failed", reason="Internal error in the audio branch.")

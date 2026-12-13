@@ -113,17 +113,18 @@ class JobManager:
     def _run(self, job: Job, path: Path) -> None:
         self._set(job, state="running", stage="decoding")
         out_dir = self._dir(job.id)
+        final: dict[str, object]
         try:
             report = self.pipeline.analyze(path, job.id, job.filename, out_dir, f"/results/{job.id}",
                                            progress=lambda stage: self._set(job, stage=stage))
             (out_dir / "report.json").write_text(report.model_dump_json(indent=2), encoding="utf-8")
-            self._set(job, state="done", stage=None, finished_at=datetime.now(UTC).isoformat())
+            final = {"state": "done", "stage": None}
         except MediaError as exc:
-            self._set(job, state="failed", error=str(exc), finished_at=datetime.now(UTC).isoformat())
+            final = {"state": "failed", "error": str(exc)}
         except Exception:
             log.exception("analysis %s failed", job.id)
-            self._set(job, state="failed", error="Analysis failed due to an internal error.",
-                      finished_at=datetime.now(UTC).isoformat())
-        finally:
-            if not self.keep_uploads:
-                path.unlink(missing_ok=True)
+            final = {"state": "failed", "error": "Analysis failed due to an internal error."}
+        # Remove the upload before publishing the final state, so "done" always means "cleaned up".
+        if not self.keep_uploads:
+            path.unlink(missing_ok=True)
+        self._set(job, **final, finished_at=datetime.now(UTC).isoformat())

@@ -38,3 +38,7 @@ frontend/dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local logs and tool config
+*.log
+.claude/

@@ -27,6 +27,9 @@ class RecordingPipeline(Pipeline):
     def warm_up(self) -> None:
         pass
 
+    def model_status(self) -> dict[str, bool]:
+        return {"vision_head": True, "audio_head": True}
+
     def analyze(self, path, analysis_id, filename, out_dir, url_prefix, progress=None):  # type: ignore[no-untyped-def]
         self.calls.append(path)
         info = self.validate(path)
@@ -61,7 +64,17 @@ def _wait(client: TestClient, job_id: str) -> dict:
 
 
 def test_health(client: TestClient) -> None:
-    assert client.get("/api/health").json() == {"status": "ok"}
+    assert client.get("/api/health").json() == {"status": "ok", "models": {"vision_head": True, "audio_head": True}}
+
+
+def test_upload_refused_when_model_missing(tmp_path: Path, speech_like_wav: Path) -> None:
+    pipe = RecordingPipeline()
+    pipe.model_status = lambda: {"vision_head": True, "audio_head": False}  # type: ignore[method-assign]
+    app = create_app(Settings(var_dir=tmp_path / "var"), pipe, warm_up=False)
+    with TestClient(app) as c, open(speech_like_wav, "rb") as f:
+        r = c.post("/api/analyses", files={"file": ("a.wav", f, "audio/wav")})
+    assert r.status_code == 503 and "voice model" in r.json()["detail"]
+    assert list((tmp_path / "var" / "uploads").iterdir()) == []
 
 
 def test_upload_lifecycle_and_history(client: TestClient, speech_like_wav: Path) -> None:
@@ -102,6 +115,21 @@ def test_rejects_oversized_upload(client: TestClient) -> None:
 def test_rejects_empty_upload(client: TestClient) -> None:
     r = client.post("/api/analyses", files={"file": ("empty.wav", b"", "audio/wav")})
     assert r.status_code == 400
+
+
+def test_interrupted_jobs_are_marked_failed_after_restart(tmp_path: Path) -> None:
+    import json
+
+    from omnimedia.api.jobs import JobManager
+
+    job_dir = tmp_path / "results" / ("e" * 32)
+    job_dir.mkdir(parents=True)
+    (job_dir / "status.json").write_text(json.dumps({"id": "e" * 32, "filename": "x.mp4", "media_kind": "video",
+                                                     "state": "running", "stage": "visual"}), encoding="utf-8")
+    jobs = JobManager(RecordingPipeline(), tmp_path / "results")
+    job = jobs.get("e" * 32)
+    assert job is not None and job.state == "failed" and "restarted" in (job.error or "")
+    jobs.shutdown()
 
 
 def test_unknown_and_malformed_ids(client: TestClient) -> None:

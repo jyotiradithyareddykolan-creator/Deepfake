@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data, caches and runtime output (never committed)
+data/
+runs/
+var/
+*.parquet
+*.mp4
+*.wav
+!tests/fixtures/**
+
+# Large model files (backbones are pulled from the Hugging Face hub)
+*.onnx
+!artifacts/models/face_detection_yunet_2023mar.onnx
+*.onnx.data
+*.bin
+*.safetensors
+
+# Environment
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

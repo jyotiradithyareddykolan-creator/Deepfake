@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniMedia, media authenticity check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#/">OmniMedia</a>
+    <nav aria-label="Main">
+      <a href="#/" data-nav="analyze">Check a file</a>
+      <a href="#/history" data-nav="history">Past checks</a>
+      <a href="#/models" data-nav="models">How the models perform</a>
+    </nav>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <p>Scores are probabilities from models trained on public benchmarks. They are evidence to weigh, not proof.
+      Source and evaluation details are on <a href="#/models">the models page</a>.</p>
+  </footer>
+
+  <template id="tpl-analyze">
+    <section class="intro">
+      <h1>Check whether a face or a voice has been manipulated</h1>
+      <p class="lede">Upload a video, a photo with a face, or a recording of speech. The face and the voice are scored
+        separately by models trained on FaceForensics++ and ASVspoof 2019, then combined.</p>
+    </section>
+    <form class="drop" id="drop">
+      <input type="file" id="file" name="file"
+             accept=".mp4,.mov,.mkv,.webm,.avi,.jpg,.jpeg,.png,.webp,.bmp,.wav,.mp3,.flac,.m4a,.aac,.ogg">
+      <label for="file">
+        <span class="drop-main">Drop a file here or choose one</span>
+        <span class="drop-sub">Video, image or audio, up to 200 MB and 10 minutes</span>
+      </label>
+    </form>
+    <div class="status" id="status" hidden aria-live="polite">
+      <p class="status-name" id="status-name"></p>
+      <ol class="steps" id="steps">
+        <li data-step="upload">Upload</li>
+        <li data-step="visual">Faces</li>
+        <li data-step="audio">Voice</li>
+        <li data-step="fusion">Combine</li>
+      </ol>
+      <div class="meter"><div class="meter-fill" id="meter"></div></div>
+      <p class="status-msg" id="status-msg"></p>
+    </div>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

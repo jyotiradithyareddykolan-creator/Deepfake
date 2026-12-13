@@ -1,0 +1,8 @@
+-r requirements.txt
+# training / dataset preparation
+pyarrow==26.0.1
+# quality
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.7
+mypy==2.4.1

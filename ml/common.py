@@ -36,7 +36,7 @@ def fit_head(x: np.ndarray, y: np.ndarray, C: float) -> FittedHead:
     x = x.astype(np.float32)
     scaler = StandardScaler().fit(x)
     scale = np.where(scaler.scale_ < 1e-6, 1.0, scaler.scale_)
-    lr = LogisticRegression(C=C, class_weight="balanced", max_iter=3000, random_state=SEED)
+    lr = LogisticRegression(alpha=1.0 / C, class_weight="balanced", max_iter=3000, random_state=SEED)
     lr.fit((x - scaler.mean_) / scale, y)
     return FittedHead(scaler.mean_.astype(np.float32), scale.astype(np.float32), lr.coef_[0].astype(np.float32),
                       float(lr.intercept_[0]), C)

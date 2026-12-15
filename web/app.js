@@ -23,7 +23,8 @@ const h = (tag, attrs = {}, ...kids) => {
     el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 };
-const pct = (p) => (p == null ? "n/a" : `${Math.round(p * 100)}%`);
+// Never show 0% or 100%: a calibrated model estimate is not certainty.
+const pct = (p) => (p == null ? "n/a" : p > 0.99 ? ">99%" : p < 0.01 ? "<1%" : `${Math.round(p * 100)}%`);
 const secs = (s) => (s == null ? "" : s >= 60 ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : `${s.toFixed(1)} s`);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -262,7 +263,7 @@ function renderVisual(vis, media, t) {
 
 function renderAudio(au, t) {
   const sec = h("section", { class: "section" }, h("h2", {}, "Voice evidence"),
-    h("p", { class: "note" }, `The recording was split into ${au.segments.length} overlapping 4-second windows of speech. Bars under the spectrogram show the score of each window; the dashed line is the review threshold.`));
+    h("p", { class: "note" }, `The recording was split into ${au.segments.length} overlapping 2-second windows of speech. Bars under the spectrogram show the score of each window; the dashed line is the review threshold.`));
   const wrap = h("div", { class: "spectro" });
   if (au.spectrogram_url) wrap.append(h("img", { src: au.spectrogram_url, alt: "Mel spectrogram of the recording, 0 to 8 kHz" }));
   const bars = h("div", { class: "segbars" }, h("div", { class: "line", style: `bottom: ${t.review * 100}%` }));

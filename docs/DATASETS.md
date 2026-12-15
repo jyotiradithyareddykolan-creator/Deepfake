@@ -27,7 +27,7 @@ Not used, and why:
   `A_B`, `B_A` go into the same split. No identity or source video crosses splits.
 - **Balance:** one fake per real video, with manipulation methods assigned round-robin across Deepfakes,
   Face2Face, FaceSwap, NeuralTextures and FaceShifter. Each split is about 50% fake and covers every method.
-- **Frames:** 8 uniformly sampled frames per training video and 16 per val/test video, with the largest face
+- **Frames:** 8 uniformly sampled frames per video, with the largest face
   aligned and cropped by exactly the code the server uses (`omnimedia.vision.faces`).
 
 ## ASVspoof 2019 LA
@@ -36,9 +36,9 @@ Not used, and why:
 
 | partition | role | bonafide | spoof | attacks |
 |---|---|---|---|---|
-| train | fit head | all 2,580 | 5,160 (even across A01-A06) | A01-A06 |
-| dev | model selection, calibration | 1,200 | 1,200 | A01-A06 |
-| eval | test, scored once | 2,000 | 2,600 (200 per attack) | A07-A19, mostly unseen |
+| train | fit head | 1,500 | 1,500 (even across A01-A06) | A01-A06 |
+| dev | model selection, calibration | 600 | 600 | A01-A06 |
+| eval | test, scored once | 1,040 | 1,040 (80 per attack) | A07-A19, mostly unseen |
 
 The partitions have disjoint speakers. Every clip is silence-trimmed before features are computed, because
 leading/trailing silence length alone separates the classes in ASVspoof 2019 (Müller et al., 2021). Trimming
@@ -46,6 +46,6 @@ in both training and inference removes that shortcut.
 
 ## In-the-Wild
 
-1,500 bonafide and 1,500 spoof clips sampled from three of the eight shards. It is used only as an
+600 bonafide and 600 spoof clips sampled from three of the eight shards. It is used only as an
 out-of-domain test set and never for training, selection or calibration. It measures how far performance
 drops on real recordings of public figures.

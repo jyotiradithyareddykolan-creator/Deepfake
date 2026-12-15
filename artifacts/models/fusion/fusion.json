@@ -1,0 +1,36 @@
+{
+  "method": "noisy_or",
+  "weights": null,
+  "rationale": "Chosen on constructed validation pairs: 'noisy_or' (val AUC 0.959). P(fake) = 1 - (1 - p_visual)(1 - p_audio): the media is manipulated if either modality is. Assumes the branches err independently; a strong single-modality signal is not diluted. Averaging is not used because it halves the evidence when only one modality is manipulated: its recall on face-only fakes was 0.13 versus 0.82 for 'noisy_or'.",
+  "evaluation": "constructed independent pairs (FF++ x ASVspoof); see reports/fusion",
+  "test": {
+    "mean": {
+      "roc_auc": 0.9164490864197532,
+      "eer": 0.15000000000000002,
+      "accuracy": 0.778,
+      "fpr": 0.014666666666666666,
+      "fnr": 0.42933333333333334
+    },
+    "max": {
+      "roc_auc": 0.9147974074074073,
+      "eer": 0.15766666666666668,
+      "accuracy": 0.8212222222222222,
+      "fpr": 0.21466666666666667,
+      "fnr": 0.1428888888888889
+    },
+    "noisy_or": {
+      "roc_auc": 0.9185239999999999,
+      "eer": 0.15266666666666667,
+      "accuracy": 0.8218888888888889,
+      "fpr": 0.22444444444444445,
+      "fnr": 0.13177777777777777
+    },
+    "logistic": {
+      "roc_auc": 0.9076672098765433,
+      "eer": 0.16899999999999998,
+      "accuracy": 0.8356666666666667,
+      "fpr": 0.07933333333333334,
+      "fnr": 0.24933333333333332
+    }
+  }
+}

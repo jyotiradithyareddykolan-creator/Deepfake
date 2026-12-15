@@ -1,0 +1,69 @@
+{
+  "name": "Face-manipulation head v1",
+  "backbone_key": "clip_vit_b16",
+  "backbone": "openai/clip-vit-base-patch16 vision tower, frozen",
+  "head": "standardise + L2 logistic regression (C=0.01, class_weight=balanced) + Platt calibration",
+  "aggregation": "mean",
+  "video_calibration": {
+    "a": 1.1990565808727496,
+    "b": -0.02869023222335013
+  },
+  "trained_on": "FaceForensics++ c23 subset (official split): real YouTube videos and Deepfakes, Face2Face, FaceSwap, NeuralTextures, FaceShifter fakes; aligned face crops, 8 frames per training video",
+  "data": {
+    "train": {
+      "crops": 3840,
+      "videos": 480,
+      "fake_videos": 240
+    },
+    "val": {
+      "crops": 1120,
+      "videos": 140,
+      "fake_videos": 70
+    },
+    "test": {
+      "crops": 2240,
+      "videos": 280,
+      "fake_videos": 140
+    }
+  },
+  "selection": {
+    "criterion": "highest val video-level ROC-AUC over backbone x C; aggregation by val AUC",
+    "best": {
+      "backbone": "clip_vit_b16",
+      "C": 0.01,
+      "val_frame_auc": 0.8645025510204082,
+      "train_frame_auc": 0.9637877061631945,
+      "val_video_auc_mean": 0.9024489795918368,
+      "val_video_auc_median": 0.8908163265306123,
+      "val_video_auc_top25_mean": 0.9,
+      "val_video_auc_max": 0.8971428571428571
+    }
+  },
+  "calibration": {
+    "frame": {
+      "a": 0.8864878416061401,
+      "b": -0.030143342912197113
+    },
+    "video": {
+      "a": 1.1990565808727496,
+      "b": -0.02869023222335013
+    }
+  },
+  "headline_metrics": {
+    "ffpp_test_video_auc": 0.8655102040816327,
+    "ffpp_test_video_accuracy": 0.7821428571428571,
+    "ffpp_test_video_eer": 0.22499999999999998
+  },
+  "limitations": [
+    "Only face-swap / reenactment methods from FaceForensics++ are represented; diffusion-generated faces and newer generators were not in training.",
+    "c23 (light) compression only; heavy social-media re-encoding is out of distribution.",
+    "Training videos are mostly frontal, single-subject YouTube news/talk footage."
+  ],
+  "environment": {
+    "python": "3.12.0",
+    "torch": "2.15.0+cpu",
+    "sklearn": "1.10.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": "9648346"
+  }
+}

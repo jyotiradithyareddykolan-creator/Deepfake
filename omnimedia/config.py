@@ -31,8 +31,8 @@ class Settings(BaseSettings):
 
     # Audio analysis
     audio_sample_rate: int = 16_000
-    audio_window_s: float = 4.0
-    audio_hop_s: float = 2.0
+    audio_window_s: float = 2.0  # must match the window the audio head was trained on (ml/prepare_audio.py)
+    audio_hop_s: float = 1.0
     audio_min_speech_s: float = 1.0
 
     # Decision thresholds on the calibrated P(fake)

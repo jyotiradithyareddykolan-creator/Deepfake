@@ -19,6 +19,7 @@ import numpy as np
 
 from ml.common import C_GRID, SEED, environment, fit_head, fmt, write_json
 from ml.metrics import binary_report, eer, plot_reliability, plot_roc
+from ml.prepare_audio import WINDOW_S
 from omnimedia.heads import Calibrator, HeadArtifact
 
 
@@ -31,6 +32,11 @@ def features(d: dict[str, np.ndarray], cand: str) -> np.ndarray:
     if cand == "spectral":
         return d["spec"].astype(np.float32)
     return d["w2v"][:, int(cand.split("_")[-1]), :].astype(np.float32)
+
+
+def tie_break(r: dict) -> tuple[float, float]:
+    """Lowest val EER; on a tie prefer the smaller C (stronger L2 penalty, the simpler model)."""
+    return (round(r["val_eer"], 6), r["C"])
 
 
 def main() -> None:
@@ -54,10 +60,10 @@ def main() -> None:
             h = fit_head(xtr, ytr, C)
             sweep.append({"candidate": cand, "C": C, "val_eer": eer(yva, h.logits(xva)),
                           "train_eer": eer(ytr, h.logits(xtr))})
-        best_c = min((r for r in sweep if r["candidate"] == cand), key=lambda r: r["val_eer"])
+        best_c = min((r for r in sweep if r["candidate"] == cand), key=tie_break)
         print(f"{cand:14s} best C={best_c['C']:<6} val EER={best_c['val_eer']:.4f}", flush=True)
-    best = min(sweep, key=lambda r: (r["val_eer"], -r["C"]))
-    baseline = min((r for r in sweep if r["candidate"] == "spectral"), key=lambda r: r["val_eer"])
+    best = min(sweep, key=tie_break)
+    baseline = min((r for r in sweep if r["candidate"] == "spectral"), key=tie_break)
     print(f"selected: {best}")
 
     cand, C = best["candidate"], best["C"]
@@ -100,16 +106,17 @@ def main() -> None:
                                "eer_vs_bonafide": eer(yy, np.r_[bona, p])}
 
     # ---------------------------------------------------------------- artifacts
+    splits = {"train": tr, "val": va, "test": te} | ({"itw": itw} if itw is not None else {})
     card = {
-        "name": "OmniMedia audio head v1",
+        "name": "Voice-spoofing head v1",
         "feature": "w2v_layer" if cand.startswith("w2v") else "spectral",
         "layer": int(cand.split("_")[-1]) if cand.startswith("w2v") else None,
         "backbone": "facebook/wav2vec2-base" if cand.startswith("w2v") else "spectral statistics (librosa)",
         "head": f"standardise + L2 logistic regression (C={C}, class_weight=balanced) + Platt calibration",
         "trained_on": "ASVspoof 2019 LA train partition (bonafide + attacks A01-A06), silence-trimmed, "
-                      "centre 4 s crop; calibrated on the ASVspoof 2019 LA dev partition",
+                      f"centre {WINDOW_S:g} s crop; calibrated on the ASVspoof 2019 LA dev partition",
         "data": {k: {"n": int(len(v["label"])), "n_fake": int(v["label"].sum())}
-                 for k, v in {"train": tr, "val": va, "test": te} | ({"itw": itw} if itw is not None else {}).items()},
+                 for k, v in splits.items()},
         "selection": {"criterion": "lowest dev EER over feature candidates x C grid", "best": best,
                       "baseline_spectral": baseline},
         "calibration": {"method": "platt", "a": cal.a, "b": cal.b},

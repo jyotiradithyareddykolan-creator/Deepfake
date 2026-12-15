@@ -61,7 +61,7 @@ def main() -> None:
         "test": make_pairs(v["test_p"], v["test_y"], a["asvspoof_eval_p"], a["asvspoof_eval_y"], args.pairs, rng),
     }
     pv, pa, y, _ = sets["val"]
-    lr = LogisticRegression(C=1.0, max_iter=1000).fit(np.c_[_logit(pv), _logit(pa)], y)
+    lr = LogisticRegression(alpha=1.0, max_iter=1000).fit(np.c_[_logit(pv), _logit(pa)], y)
     weights = [float(lr.coef_[0, 0]), float(lr.coef_[0, 1]), float(lr.intercept_[0])]
 
     results: dict[str, dict] = {}

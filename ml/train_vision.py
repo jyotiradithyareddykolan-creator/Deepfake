@@ -129,7 +129,7 @@ def main() -> None:
     # ------------------------------------------------------------ artifacts
     hv = results[f"test/video/{key}"]
     card = {
-        "name": "OmniMedia face-manipulation head v1",
+        "name": "Face-manipulation head v1",
         "backbone_key": key,
         "backbone": BACKBONE_NAMES[key],
         "head": f"standardise + L2 logistic regression (C={C}, class_weight=balanced) + Platt calibration",
@@ -173,8 +173,11 @@ def main() -> None:
     axes[0].set_ylabel("ROC-AUC")
     axes[0].set_title("Validation curve")
     axes[0].legend(fontsize=7)
-    axes[1].bar(AGGREGATIONS, [best[f"val_video_auc_{a}"] for a in AGGREGATIONS], color="#4a6b8a")
-    axes[1].set_ylim(min(best[f"val_video_auc_{a}"] for a in AGGREGATIONS) - 0.02, 1.0)
+    vals = [best[f"val_video_auc_{a}"] for a in AGGREGATIONS]
+    axes[1].bar(AGGREGATIONS, vals, color="#4a6b8a")
+    axes[1].set_ylim(0.5, 1.0)  # chance level as the baseline, so bar heights are not exaggerated
+    for i, v in enumerate(vals):
+        axes[1].text(i, v + 0.01, f"{v:.3f}", ha="center", fontsize=8)
     axes[1].set_title("Frame->video aggregation (val AUC)")
     axes[2].plot([r["videos"] for r in lc], [r["val_video_auc"] for r in lc], marker="o", label="val")
     axes[2].plot([r["videos"] for r in lc], [r["train_video_auc"] for r in lc], marker="o", label="train")

@@ -1,0 +1,64 @@
+{
+  "name": "Voice-spoofing head v1",
+  "feature": "w2v_layer",
+  "layer": 10,
+  "backbone": "facebook/wav2vec2-base",
+  "head": "standardise + L2 logistic regression (C=0.003, class_weight=balanced) + Platt calibration",
+  "trained_on": "ASVspoof 2019 LA train partition (bonafide + attacks A01-A06), silence-trimmed, centre 2 s crop; calibrated on the ASVspoof 2019 LA dev partition",
+  "data": {
+    "train": {
+      "n": 3000,
+      "n_fake": 1500
+    },
+    "val": {
+      "n": 1200,
+      "n_fake": 600
+    },
+    "test": {
+      "n": 2080,
+      "n_fake": 1040
+    },
+    "itw": {
+      "n": 1200,
+      "n_fake": 600
+    }
+  },
+  "selection": {
+    "criterion": "lowest dev EER over feature candidates x C grid",
+    "best": {
+      "candidate": "w2v_layer_10",
+      "C": 0.003,
+      "val_eer": 0.025000000000000012,
+      "train_eer": 0.012000000000000005
+    },
+    "baseline_spectral": {
+      "candidate": "spectral",
+      "C": 0.1,
+      "val_eer": 0.07666666666666666,
+      "train_eer": 0.043333333333333335
+    }
+  },
+  "calibration": {
+    "method": "platt",
+    "a": 2.4695847034454346,
+    "b": -0.7920414805412292
+  },
+  "headline_metrics": {
+    "asvspoof_eval_eer": 0.09855769230769229,
+    "asvspoof_eval_auc": 0.9649436020710059,
+    "in_the_wild_eer": 0.2425,
+    "in_the_wild_auc": 0.8235361111111111
+  },
+  "limitations": [
+    "Trained on English read speech from ASVspoof 2019 (2019-era TTS/VC systems).",
+    "Performance on In-the-Wild shows the domain gap to real recordings.",
+    "Codec/telephone channels and music/background noise are not represented in training."
+  ],
+  "environment": {
+    "python": "3.12.0",
+    "torch": "2.15.0+cpu",
+    "sklearn": "1.10.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": "9648346"
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "results": {
+    "val/frame/effnet_b0": {
+      "n": 1120,
+      "n_fake": 560,
+      "threshold": 0.5,
+      "accuracy": 0.5982142857142857,
+      "precision": 0.5992779783393501,
+      "recall": 0.5928571428571429,
+      "f1": 0.5960502692998204,
+      "roc_auc": 0.6342889030612245,
+      "eer": 0.4044642857142857,
+      "fpr": 0.3964285714285714,
+      "fnr": 0.40714285714285714,
+      "ece": 0.0222093945909172,
+      "confusion": [
+        [
+          338,
+          222
+        ],
+        [
+          228,
+          332
+        ]
+      ]
+    },
+    "val/video/effnet_b0": {
+      "n": 140,
+      "n_fake": 70,
+      "threshold": 0.5,
+      "accuracy": 0.6357142857142857,
+      "precision": 0.6338028169014085,
+      "recall": 0.6428571428571429,
+      "f1": 0.6382978723404257,
+      "roc_auc": 0.6575510204081632,
+      "eer": 0.37142857142857144,
+      "fpr": 0.37142857142857144,
+      "fnr": 0.35714285714285715,
+      "ece": 0.08140685886399482,
+      "confusion": [
+        [
+          44,
+          26
+        ],
+        [
+          25,
+          45
+        ]
+      ]
+    },
+    "test/frame/effnet_b0": {
+      "n": 2240,
+      "n_fake": 1120,
+      "threshold": 0.5,
+      "accuracy": 0.6174107142857143,
+      "precision": 0.5937277263007841,
+      "recall": 0.74375,
+      "f1": 0.6603250099088387,
+      "roc_auc": 0.6529910714285715,
+      "eer": 0.38526785714285716,
+      "fpr": 0.5089285714285714,
+      "fnr": 0.25625,
+      "ece": 0.03660144346308323,
+      "confusion": [
+        [
+          550,
+          570
+        ],
+        [
+          287,
+          833
+        ]
+      ]
+    },
+    "test/video/effnet_b0": {
+      "n": 280,
+      "n_fake": 140,
+      "threshold": 0.5,
+      "accuracy": 0.6357142857142857,
+      "precision": 0.6055555555555555,
+      "recall": 0.7785714285714286,
+      "f1": 0.6812499999999999,
+      "roc_auc": 0.6790816326530611,
+      "eer": 0.35,
+      "fpr": 0.5071428571428571,
+      "fnr": 0.22142857142857142,
+      "ece": 0.0712159553356562,
+      "confusion": [
+        [
+          69,
+          71
+        ],
+        [
+          31,
+          109
+        ]
+      ]
+    },
+    "val/frame/clip_vit_b16": {
+      "n": 1120,
+      "n_fake": 560,
+      "threshold": 0.5,
+      "accuracy": 0.78125,
+      "precision": 0.794392523364486,
+      "recall": 0.7589285714285714,
+      "f1": 0.776255707762557,
+      "roc_auc": 0.8645025510204082,
+      "eer": 0.2232142857142857,
+      "fpr": 0.19642857142857142,
+      "fnr": 0.24107142857142858,
+      "ece": 0.03025798682019727,
+      "confusion": [
+        [
+          450,
+          110
+        ],
+        [
+          135,
+          425
+        ]
+      ]
+    },
+    "val/video/clip_vit_b16": {
+      "n": 140,
+      "n_fake": 70,
+      "threshold": 0.5,
+      "accuracy": 0.8285714285714286,
+      "precision": 0.8382352941176471,
+      "recall": 0.8142857142857143,
+      "f1": 0.8260869565217392,
+      "roc_auc": 0.9024489795918368,
+      "eer": 0.17857142857142858,
+      "fpr": 0.15714285714285714,
+      "fnr": 0.18571428571428572,
+      "ece": 0.049119473717103866,
+      "confusion": [
+        [
+          59,
+          11
+        ],
+        [
+          13,
+          57
+        ]
+      ]
+    },
+    "test/frame/clip_vit_b16": {
+      "n": 2240,
+      "n_fake": 1120,
+      "threshold": 0.5,
+      "accuracy": 0.7513392857142858,
+      "precision": 0.759447004608295,
+      "recall": 0.7357142857142858,
+      "f1": 0.7473922902494332,
+      "roc_auc": 0.835671237244898,
+      "eer": 0.24910714285714286,
+      "fpr": 0.2330357142857143,
+      "fnr": 0.2642857142857143,
+      "ece": 0.04683455027435983,
+      "confusion": [
+        [
+          859,
+          261
+        ],
+        [
+          296,
+          824
+        ]
+      ]
+    },
+    "test/video/clip_vit_b16": {
+      "n": 280,
+      "n_fake": 140,
+      "threshold": 0.5,
+      "accuracy": 0.7821428571428571,
+      "precision": 0.7969924812030075,
+      "recall": 0.7571428571428571,
+      "f1": 0.7765567765567765,
+      "roc_auc": 0.8655102040816327,
+      "eer": 0.22499999999999998,
+      "fpr": 0.19285714285714287,
+      "fnr": 0.24285714285714285,
+      "ece": 0.04300766357903989,
+      "confusion": [
+        [
+          113,
+          27
+        ],
+        [
+          34,
+          106
+        ]
+      ]
+    }
+  },
+  "per_method": {
+    "Deepfakes": {
+      "videos": 28,
+      "detection_rate": 0.9285714285714286,
+      "auc_vs_real": 0.9586734693877551
+    },
+    "Face2Face": {
+      "videos": 28,
+      "detection_rate": 0.7857142857142857,
+      "auc_vs_real": 0.8821428571428572
+    },
+    "FaceShifter": {
+      "videos": 28,
+      "detection_rate": 0.7857142857142857,
+      "auc_vs_real": 0.8428571428571429
+    },
+    "FaceSwap": {
+      "videos": 28,
+      "detection_rate": 0.8928571428571429,
+      "auc_vs_real": 0.9599489795918367
+    },
+    "NeuralTextures": {
+      "videos": 28,
+      "detection_rate": 0.39285714285714285,
+      "auc_vs_real": 0.6839285714285714
+    },
+    "real": {
+      "videos": 140,
+      "false_positive_rate": 0.19285714285714287
+    }
+  },
+  "sweep": [
+    {
+      "backbone": "effnet_b0",
+      "C": 0.001,
+      "val_frame_auc": 0.6342889030612245,
+      "train_frame_auc": 0.8071896701388889,
+      "val_video_auc_mean": 0.6575510204081632,
+      "val_video_auc_median": 0.6481632653061224,
+      "val_video_auc_top25_mean": 0.6265306122448979,
+      "val_video_auc_max": 0.6197959183673469
+    },
+    {
+      "backbone": "effnet_b0",
+      "C": 0.003,
+      "val_frame_auc": 0.6332780612244897,
+      "train_frame_auc": 0.8612733289930554,
+      "val_video_auc_mean": 0.6524489795918367,
+      "val_video_auc_median": 0.6420408163265305,
+      "val_video_auc_top25_mean": 0.6267346938775511,
+      "val_video_auc_max": 0.6238775510204082
+    },
+    {
+      "backbone": "effnet_b0",
+      "C": 0.01,
+      "val_frame_auc": 0.6233354591836735,
+      "train_frame_auc": 0.9063416883680556,
+      "val_video_auc_mean": 0.64,
+      "val_video_auc_median": 0.6359183673469387,
+      "val_video_auc_top25_mean": 0.623265306122449,
+      "val_video_auc_max": 0.6144897959183674
+    },
+    {
+      "backbone": "effnet_b0",
+      "C": 0.03,
+      "val_frame_auc": 0.6115529336734694,
+      "train_frame_auc": 0.9339846462673612,
+      "val_video_auc_mean": 0.6291836734693877,
+      "val_video_auc_median": 0.6242857142857142,
+      "val_video_auc_top25_mean": 0.6081632653061224,
+      "val_video_auc_max": 0.6024489795918366
+    },
+    {
+      "backbone": "effnet_b0",
+      "C": 0.1,
+      "val_frame_auc": 0.6011415816326531,
+      "train_frame_auc": 0.95248779296875,
+      "val_video_auc_mean": 0.6171428571428571,
+      "val_video_auc_median": 0.6089795918367347,
+      "val_video_auc_top25_mean": 0.5969387755102041,
+      "val_video_auc_max": 0.5989795918367348
+    },
+    {
+      "backbone": "effnet_b0",
+      "C": 0.3,
+      "val_frame_auc": 0.5942123724489796,
+      "train_frame_auc": 0.9628656684027779,
+      "val_video_auc_mean": 0.6120408163265306,
+      "val_video_auc_median": 0.5989795918367347,
+      "val_video_auc_top25_mean": 0.5889795918367347,
+      "val_video_auc_max": 0.5897959183673469
+    },
+    {
+      "backbone": "effnet_b0",
+      "C": 1.0,
+      "val_frame_auc": 0.5897289540816327,
+      "train_frame_auc": 0.9697930230034724,
+      "val_video_auc_mean": 0.6046938775510203,
+      "val_video_auc_median": 0.5981632653061224,
+      "val_video_auc_top25_mean": 0.5851020408163266,
+      "val_video_auc_max": 0.5842857142857142
+    },
+    {
+      "backbone": "clip_vit_b16",
+      "C": 0.001,
+      "val_frame_auc": 0.8482780612244897,
+      "train_frame_auc": 0.9051296657986112,
+      "val_video_auc_mean": 0.8877551020408164,
+      "val_video_auc_median": 0.8806122448979592,
+      "val_video_auc_top25_mean": 0.8871428571428571,
+      "val_video_auc_max": 0.8789795918367347
+    },
+    {
+      "backbone": "clip_vit_b16",
+      "C": 0.003,
+      "val_frame_auc": 0.8605325255102041,
+      "train_frame_auc": 0.9390250651041666,
+      "val_video_auc_mean": 0.899795918367347,
+      "val_video_auc_median": 0.8885714285714286,
+      "val_video_auc_top25_mean": 0.8951020408163265,
+      "val_video_auc_max": 0.8957142857142857
+    },
+    {
+      "backbone": "clip_vit_b16",
+      "C": 0.01,
+      "val_frame_auc": 0.8645025510204082,
+      "train_frame_auc": 0.9637877061631945,
+      "val_video_auc_mean": 0.9024489795918368,
+      "val_video_auc_median": 0.8908163265306123,
+      "val_video_auc_top25_mean": 0.9,
+      "val_video_auc_max": 0.8971428571428571
+    },
+    {
+      "backbone": "clip_vit_b16",
+      "C": 0.03,
+      "val_frame_auc": 0.8612436224489796,
+      "train_frame_auc": 0.9767325846354166,
+      "val_video_auc_mean": 0.8971428571428571,
+      "val_video_auc_median": 0.8873469387755102,
+      "val_video_auc_top25_mean": 0.8918367346938776,
+      "val_video_auc_max": 0.8830612244897958
+    },
+    {
+      "backbone": "clip_vit_b16",
+      "C": 0.1,
+      "val_frame_auc": 0.8509502551020409,
+      "train_frame_auc": 0.9851779513888889,
+      "val_video_auc_mean": 0.886734693877551,
+      "val_video_auc_median": 0.8773469387755102,
+      "val_video_auc_top25_mean": 0.8814285714285715,
+      "val_video_auc_max": 0.8755102040816326
+    },
+    {
+      "backbone": "clip_vit_b16",
+      "C": 0.3,
+      "val_frame_auc": 0.8370950255102041,
+      "train_frame_auc": 0.9903702799479166,
+      "val_video_auc_mean": 0.8675510204081632,
+      "val_video_auc_median": 0.8561224489795918,
+      "val_video_auc_top25_mean": 0.8677551020408163,
+      "val_video_auc_max": 0.8646938775510205
+    },
+    {
+      "backbone": "clip_vit_b16",
+      "C": 1.0,
+      "val_frame_auc": 0.8212531887755101,
+      "train_frame_auc": 0.994126247829861,
+      "val_video_auc_mean": 0.850204081632653,
+      "val_video_auc_median": 0.8406122448979592,
+      "val_video_auc_top25_mean": 0.8534693877551021,
+      "val_video_auc_max": 0.8510204081632653
+    }
+  ],
+  "learning_curve": [
+    {
+      "fraction": 0.1,
+      "videos": 48,
+      "val_video_auc": 0.6557142857142857,
+      "train_video_auc": 1.0
+    },
+    {
+      "fraction": 0.25,
+      "videos": 120,
+      "val_video_auc": 0.7306122448979593,
+      "train_video_auc": 1.0
+    },
+    {
+      "fraction": 0.5,
+      "videos": 240,
+      "val_video_auc": 0.8130612244897959,
+      "train_video_auc": 1.0
+    },
+    {
+      "fraction": 1.0,
+      "videos": 480,
+      "val_video_auc": 0.9024489795918368,
+      "train_video_auc": 0.9961458333333334
+    }
+  ],
+  "false_negatives": [
+    [
+      "445_494",
+      "NeuralTextures",
+      0.03462300749861378
+    ],
+    [
+      "880_135",
+      "FaceShifter",
+      0.03979409018225977
+    ],
+    [
+      "842_714",
+      "NeuralTextures",
+      0.04542611291359811
+    ],
+    [
+      "945_044",
+      "Face2Face",
+      0.06325549964200523
+    ],
+    [
+      "682_669",
+      "NeuralTextures",
+      0.07499516152964134
+    ],
+    [
+      "452_550",
+      "Deepfakes",
+      0.09390741993014953
+    ],
+    [
+      "865_739",
+      "FaceShifter",
+      0.10133488575346151
+    ],
+    [
+      "138_142",
+      "NeuralTextures",
+      0.10899437017431629
+    ],
+    [
+      "073_024",
+      "FaceShifter",
+      0.16091220823340124
+    ],
+    [
+      "048_029",
+      "NeuralTextures",
+      0.17718210113810906
+    ]
+  ],
+  "false_positives": [
+    [
+      "608",
+      "real",
+      0.9384642723894109
+    ],
+    [
+      "669",
+      "real",
+      0.9100695366292395
+    ],
+    [
+      "169",
+      "real",
+      0.8913486901291876
+    ],
+    [
+      "821",
+      "real",
+      0.8576007994406022
+    ],
+    [
+      "707",
+      "real",
+      0.839702569146543
+    ],
+    [
+      "367",
+      "real",
+      0.8362890776922731
+    ],
+    [
+      "485",
+      "real",
+      0.7930064633930269
+    ],
+    [
+      "158",
+      "real",
+      0.7670144852120012
+    ],
+    [
+      "701",
+      "real",
+      0.7345382693128941
+    ],
+    [
+      "389",
+      "real",
+      0.7324040489342005
+    ]
+  ],
+  "card": {
+    "name": "Face-manipulation head v1",
+    "backbone_key": "clip_vit_b16",
+    "backbone": "openai/clip-vit-base-patch16 vision tower, frozen",
+    "head": "standardise + L2 logistic regression (C=0.01, class_weight=balanced) + Platt calibration",
+    "aggregation": "mean",
+    "video_calibration": {
+      "a": 1.1990565808727496,
+      "b": -0.02869023222335013
+    },
+    "trained_on": "FaceForensics++ c23 subset (official split): real YouTube videos and Deepfakes, Face2Face, FaceSwap, NeuralTextures, FaceShifter fakes; aligned face crops, 8 frames per training video",
+    "data": {
+      "train": {
+        "crops": 3840,
+        "videos": 480,
+        "fake_videos": 240
+      },
+      "val": {
+        "crops": 1120,
+        "videos": 140,
+        "fake_videos": 70
+      },
+      "test": {
+        "crops": 2240,
+        "videos": 280,
+        "fake_videos": 140
+      }
+    },
+    "selection": {
+      "criterion": "highest val video-level ROC-AUC over backbone x C; aggregation by val AUC",
+      "best": {
+        "backbone": "clip_vit_b16",
+        "C": 0.01,
+        "val_frame_auc": 0.8645025510204082,
+        "train_frame_auc": 0.9637877061631945,
+        "val_video_auc_mean": 0.9024489795918368,
+        "val_video_auc_median": 0.8908163265306123,
+        "val_video_auc_top25_mean": 0.9,
+        "val_video_auc_max": 0.8971428571428571
+      }
+    },
+    "calibration": {
+      "frame": {
+        "a": 0.8864878416061401,
+        "b": -0.030143342912197113
+      },
+      "video": {
+        "a": 1.1990565808727496,
+        "b": -0.02869023222335013
+      }
+    },
+    "headline_metrics": {
+      "ffpp_test_video_auc": 0.8655102040816327,
+      "ffpp_test_video_accuracy": 0.7821428571428571,
+      "ffpp_test_video_eer": 0.22499999999999998
+    },
+    "limitations": [
+      "Only face-swap / reenactment methods from FaceForensics++ are represented; diffusion-generated faces and newer generators were not in training.",
+      "c23 (light) compression only; heavy social-media re-encoding is out of distribution.",
+      "Training videos are mostly frontal, single-subject YouTube news/talk footage."
+    ],
+    "environment": {
+      "python": "3.12.0",
+      "torch": "2.15.0+cpu",
+      "sklearn": "1.10.0",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "git": "9648346"
+    }
+  }
+}

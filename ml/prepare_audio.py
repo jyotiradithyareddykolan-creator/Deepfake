@@ -27,7 +27,7 @@ import torch
 
 from omnimedia.audio.features import SR, Wav2Vec2Embedder, center_crop, spectral_stats, trim_silence
 
-WINDOW_S = 4.0
+WINDOW_S = 2.0  # must match Settings.audio_window_s
 
 
 def decode(audio_cell: dict) -> np.ndarray:
@@ -93,23 +93,56 @@ def iter_audio(rows: list[dict], default_file: Path | None):
             offset += n
 
 
+CHUNK = 500
+BATCH = 16
+
+
+def embed_batch(embedder: Wav2Vec2Embedder, clips: list[np.ndarray]) -> np.ndarray:
+    """Full-length (WINDOW_S) clips are batched; shorter clips run alone so no padding enters the encoder."""
+    out: list[np.ndarray | None] = [None] * len(clips)
+    full = [i for i, y in enumerate(clips) if len(y) == int(WINDOW_S * SR)]
+    for b in range(0, len(full), BATCH):
+        idx = full[b:b + BATCH]
+        feats = embedder.all_layers([clips[i] for i in idx])
+        for j, i in enumerate(idx):
+            out[i] = feats[j]
+    for i, y in enumerate(clips):
+        if out[i] is None:
+            out[i] = embedder.all_layers([y])[0]
+    return np.stack(out).astype(np.float16)  # type: ignore[arg-type]
+
+
 def extract(rows: list[dict], default_file: Path | None, out: Path, embedder: Wav2Vec2Embedder) -> None:
-    w2v, spec, meta = [], [], []
-    t0 = time.time()
-    for k, (r, y) in enumerate(iter_audio(rows, default_file)):
-        y = center_crop(trim_silence(y), WINDOW_S)
-        w2v.append(embedder.all_layers([y])[0].astype(np.float16))
-        spec.append(spectral_stats(y))
-        meta.append(r)
-        if (k + 1) % 250 == 0:
-            rate = (k + 1) / (time.time() - t0)
-            print(f"  {out.stem}: {k + 1}/{len(rows)}  {rate:.1f} clips/s", flush=True)
+    """Process in chunks of CHUNK clips, each saved to its own part file, so an interrupted run resumes."""
+    if out.exists():
+        print(f"{out} exists, skipping")
+        return
     out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(out, w2v=np.stack(w2v), spec=np.stack(spec),
-             label=np.array([m["label"] for m in meta], np.int8),
-             attack=np.array([m["attack"] for m in meta]), speaker=np.array([m["speaker"] for m in meta]),
-             utt=np.array([str(m["utt"]) for m in meta]))
-    print(f"wrote {out} ({len(meta)} clips, {time.time() - t0:.0f}s)")
+    t0 = time.time()
+    n_chunks = (len(rows) + CHUNK - 1) // CHUNK
+    parts = []
+    for c in range(n_chunks):
+        part = out.with_name(f"{out.stem}.part{c:03d}.npz")
+        parts.append(part)
+        if part.exists():
+            continue
+        clips, meta = [], []
+        for r, y in iter_audio(rows[c * CHUNK:(c + 1) * CHUNK], default_file):
+            clips.append(center_crop(trim_silence(y), WINDOW_S))
+            meta.append(r)
+        np.savez(part, w2v=embed_batch(embedder, clips), spec=np.stack([spectral_stats(y) for y in clips]),
+                 label=np.array([m["label"] for m in meta], np.int8),
+                 attack=np.array([m["attack"] for m in meta]), speaker=np.array([m["speaker"] for m in meta]),
+                 utt=np.array([str(m["utt"]) for m in meta]))
+        print(f"  {out.stem}: chunk {c + 1}/{n_chunks} done, {time.time() - t0:.0f}s", flush=True)
+    loaded = []
+    for p in parts:
+        with np.load(p) as d:  # close each file before deleting it (Windows keeps open files locked)
+            loaded.append({k: d[k] for k in d.files})
+    np.savez(out, **{k: np.concatenate([d[k] for d in loaded]) for k in loaded[0]})
+    for p in parts:
+        p.unlink()
+    print(f"wrote {out} ({sum(len(d['label']) for d in loaded)} clips, {time.time() - t0:.0f}s)", flush=True)
 
 
 def main() -> None:
@@ -121,19 +154,22 @@ def main() -> None:
     ap.add_argument("--scale", type=float, default=1.0, help="multiply all sample budgets (quick runs)")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
-    rng = np.random.default_rng(args.seed)
     emb = Wav2Vec2Embedder()
     s = args.scale
     asv = args.raw / "asvspoof2019_la"
+    # Balanced budgets sized for a laptop CPU (~0.6 s per clip). Test: 80 clips per eval attack (13 attacks).
     budgets = {
-        "train": (asv / "train.parquet", int(2580 * s), int(5160 * s)),
-        "val": (asv / "validation.parquet", int(1200 * s), int(1200 * s)),
-        "test": (asv / "test.parquet", int(2000 * s), int(2600 * s)),
+        "train": (asv / "train.parquet", int(1500 * s), int(1500 * s)),
+        "val": (asv / "validation.parquet", int(600 * s), int(600 * s)),
+        "test": (asv / "test.parquet", int(1040 * s), int(1040 * s)),
     }
+    split_ids = {"train": 0, "val": 1, "test": 2, "itw": 3}
     for split in args.splits:
+        # per-split random stream: resuming or skipping one split never changes another split's sample
+        rng = np.random.default_rng([args.seed, split_ids[split]])
         if split == "itw":
             files = sorted((args.raw / "in_the_wild").glob("test-*.parquet"))
-            rows = stratified(itw_meta(files), int(1500 * s), int(1500 * s), rng)
+            rows = stratified(itw_meta(files), int(600 * s), int(600 * s), rng)
             extract(rows, None, args.out / "itw.npz", emb)
         else:
             path, n_real, n_fake = budgets[split]

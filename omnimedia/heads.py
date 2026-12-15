@@ -55,7 +55,7 @@ class Calibrator:
     def fit(cls, raw_logits: np.ndarray, labels: np.ndarray) -> Calibrator:
         from sklearn.linear_model import LogisticRegression
 
-        lr = LogisticRegression(C=1e6, max_iter=1000)
+        lr = LogisticRegression(alpha=1e-6, max_iter=1000)  # ~unregularised Platt scaling
         lr.fit(np.asarray(raw_logits).reshape(-1, 1), np.asarray(labels))
         return cls(a=float(lr.coef_[0, 0]), b=float(lr.intercept_[0]))
 

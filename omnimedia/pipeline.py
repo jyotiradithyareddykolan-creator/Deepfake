@@ -24,14 +24,15 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 
-BASE_LIMITATIONS = [
+BASE_LIMITATION = (
     "This is a statistical estimate, not proof. Scores are calibrated on benchmark data and can be wrong, "
-    "especially for generators, compression levels or recording conditions that differ from training.",
-    "The visual model was trained on face-swap / face-reenactment manipulations (FaceForensics++). It does not "
-    "assess fully AI-generated scenes, objects or non-face edits.",
-    "The audio model was trained on ASVspoof 2019 LA synthetic speech. Accuracy drops on real-world recordings "
-    "(see the In-the-Wild results in the model card).",
-]
+    "especially for generators, compression levels or recording conditions that differ from training.")
+FACE_LIMITATION = (
+    "The face model was trained on face-swap / face-reenactment manipulations (FaceForensics++). It does not "
+    "assess fully AI-generated scenes, objects or non-face edits.")
+VOICE_LIMITATION = (
+    "The voice model was trained on ASVspoof 2019 LA synthetic speech. Accuracy drops on real-world recordings "
+    "(see the In-the-Wild results in the model card).")
 
 
 class ModelUnavailable(RuntimeError):
@@ -170,7 +171,11 @@ class Pipeline:
 
     @staticmethod
     def _limitations(info: MediaInfo, visual: VisualResult | None, audio: AudioResult | None) -> list[str]:
-        out = list(BASE_LIMITATIONS)
+        out = [BASE_LIMITATION]
+        if info.kind in ("image", "video"):
+            out.append(FACE_LIMITATION)  # also explains a "no face" result: other content is out of scope
+        if audio and audio.status == "analyzed":
+            out.append(VOICE_LIMITATION)
         if visual and visual.status == "analyzed" and len(visual.tracks) > 1:
             out.append("Several faces were found; the overall visual score is driven by the most suspicious "
                        "persistent face, which raises the chance of a false alarm.")
@@ -180,6 +185,10 @@ class Pipeline:
         if audio and audio.status == "analyzed" and (audio.speech_s or 0) < 4:
             out.append("Less than 4 seconds of speech was analysed; audio estimates on short clips are less "
                        "reliable.")
-        if info.kind == "video" and audio and audio.status != "analyzed":
-            out.append("Only the visual channel was assessed; a manipulated soundtrack would not be detected.")
+        face_done = bool(visual and visual.status == "analyzed")
+        voice_done = bool(audio and audio.status == "analyzed")
+        if info.kind == "video" and face_done and not voice_done:
+            out.append("Only the face was assessed; a manipulated soundtrack would not be detected.")
+        if info.kind == "video" and voice_done and not face_done:
+            out.append("Only the voice was assessed; a manipulated face would not be detected.")
         return out

@@ -125,3 +125,21 @@ def test_platt_calibration_is_monotonic_and_improves_overconfident_scores() -> N
     before = ece(y, 1 / (1 + np.exp(-overconfident)))
     after = ece(y, cal.prob(overconfident))
     assert after < before
+
+
+def test_limitations_only_name_channels_that_were_assessed() -> None:
+    from omnimedia.media import MediaInfo
+    from omnimedia.pipeline import Pipeline
+    from omnimedia.schemas import AudioResult, VisualResult
+
+    video = MediaInfo(kind="video", has_audio=False)
+    no_face = VisualResult(status="skipped", reason="No face detected")
+    no_track = AudioResult(status="skipped", reason="The video has no audio track.")
+    nothing = Pipeline._limitations(video, no_face, no_track)
+    assert not any(line.startswith("Only the") for line in nothing)
+
+    face = VisualResult(status="analyzed", p_fake=0.2, frames_sampled=32, frames_with_face=32)
+    assert any(line.startswith("Only the face was assessed") for line in Pipeline._limitations(video, face, no_track))
+
+    voice = AudioResult(status="analyzed", p_fake=0.2, speech_s=10.0)
+    assert any(line.startswith("Only the voice was assessed") for line in Pipeline._limitations(video, no_face, voice))

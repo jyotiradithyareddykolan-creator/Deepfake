@@ -11,7 +11,8 @@ come from data the models never saw while being trained or tuned.
 
 ## What it looks like
 
-<!-- DEMO VIDEO: on GitHub, edit this file and drag the .mp4 here; GitHub replaces this line with the video link. -->
+https://github.com/user-attachments/assets/5eb8cec5-3c26-4a94-9181-a22e1339b457
+
 
 A deepfake from the FaceForensics++ test split (never seen in training). Every sampled frame scores high, and the
 heat maps show which parts of the face moved the score:

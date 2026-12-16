@@ -28,7 +28,7 @@ Not used, and why:
 - **Balance:** one fake per real video, with manipulation methods assigned round-robin across Deepfakes,
   Face2Face, FaceSwap, NeuralTextures and FaceShifter. Each split is about 50% fake and covers every method.
 - **Frames:** 8 uniformly sampled frames per video, with the largest face
-  aligned and cropped by exactly the code the server uses (`omnimedia.vision.faces`).
+  aligned and cropped by exactly the code the server uses (`deepfake_detector.vision.faces`).
 
 ## ASVspoof 2019 LA
 

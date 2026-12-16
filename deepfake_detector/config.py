@@ -55,7 +55,7 @@ class Settings(BaseSettings):
 
     @property
     def db_path(self) -> Path:
-        return self.var_dir / "omnimedia.sqlite3"
+        return self.var_dir / "deepfake_detector.sqlite3"
 
     @property
     def models_dir(self) -> Path:

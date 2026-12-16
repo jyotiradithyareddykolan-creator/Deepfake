@@ -5,12 +5,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from deepfake_detector.fusion import Fuser, apply_rule
+from deepfake_detector.heads import Calibrator, HeadArtifact
+from deepfake_detector.vision.aggregate import aggregate
+from deepfake_detector.vision.faces import Face, iou, track_faces
 from ml.common import fit_head
 from ml.metrics import binary_report, ece, eer
-from omnimedia.fusion import Fuser, apply_rule
-from omnimedia.heads import Calibrator, HeadArtifact
-from omnimedia.vision.aggregate import aggregate
-from omnimedia.vision.faces import Face, iou, track_faces
 
 
 # ------------------------------------------------------------------ metrics
@@ -128,9 +128,9 @@ def test_platt_calibration_is_monotonic_and_improves_overconfident_scores() -> N
 
 
 def test_limitations_only_name_channels_that_were_assessed() -> None:
-    from omnimedia.media import MediaInfo
-    from omnimedia.pipeline import Pipeline
-    from omnimedia.schemas import AudioResult, VisualResult
+    from deepfake_detector.media import MediaInfo
+    from deepfake_detector.pipeline import Pipeline
+    from deepfake_detector.schemas import AudioResult, VisualResult
 
     video = MediaInfo(kind="video", has_audio=False)
     no_face = VisualResult(status="skipped", reason="No face detected")
@@ -146,9 +146,9 @@ def test_limitations_only_name_channels_that_were_assessed() -> None:
 
 
 def test_brief_false_detections_do_not_count_as_extra_faces() -> None:
-    from omnimedia.media import MediaInfo
-    from omnimedia.pipeline import Pipeline
-    from omnimedia.schemas import TrackSummary, VisualResult
+    from deepfake_detector.media import MediaInfo
+    from deepfake_detector.pipeline import Pipeline
+    from deepfake_detector.schemas import TrackSummary, VisualResult
 
     video = MediaInfo(kind="video", has_audio=False)
     presenter = TrackSummary(track_id=0, frames=32, p_fake=0.07, logit_std=0.97)

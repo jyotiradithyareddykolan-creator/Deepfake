@@ -7,11 +7,11 @@ from pathlib import Path
 
 import numpy as np
 
-from omnimedia.audio.features import SR, Wav2Vec2Embedder, spectral_stats, trim_silence
-from omnimedia.config import get_settings
-from omnimedia.heads import HeadArtifact
-from omnimedia.media import load_audio
-from omnimedia.schemas import AudioResult, ModelInfo, SegmentScore
+from deepfake_detector.audio.features import SR, Wav2Vec2Embedder, spectral_stats, trim_silence
+from deepfake_detector.config import get_settings
+from deepfake_detector.heads import HeadArtifact
+from deepfake_detector.media import load_audio
+from deepfake_detector.schemas import AudioResult, ModelInfo, SegmentScore
 
 log = logging.getLogger(__name__)
 

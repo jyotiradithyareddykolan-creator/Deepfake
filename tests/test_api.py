@@ -11,10 +11,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from omnimedia.api.app import create_app
-from omnimedia.config import Settings
-from omnimedia.pipeline import Pipeline
-from omnimedia.schemas import AnalysisReport, AudioResult, MediaSummary
+from deepfake_detector.api.app import create_app
+from deepfake_detector.config import Settings
+from deepfake_detector.pipeline import Pipeline
+from deepfake_detector.schemas import AnalysisReport, AudioResult, MediaSummary
 
 
 class RecordingPipeline(Pipeline):
@@ -120,7 +120,7 @@ def test_rejects_empty_upload(client: TestClient) -> None:
 def test_interrupted_jobs_are_marked_failed_after_restart(tmp_path: Path) -> None:
     import json
 
-    from omnimedia.api.jobs import JobManager
+    from deepfake_detector.api.jobs import JobManager
 
     job_dir = tmp_path / "results" / ("e" * 32)
     job_dir.mkdir(parents=True)

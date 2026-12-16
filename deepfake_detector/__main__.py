@@ -1,4 +1,4 @@
-"""Command-line analysis: ``python -m omnimedia path/to/file [--out DIR]`` prints the JSON report."""
+"""Command-line analysis: ``python -m deepfake_detector path/to/file [--out DIR]`` prints the JSON report."""
 
 from __future__ import annotations
 
@@ -8,12 +8,14 @@ import sys
 import uuid
 from pathlib import Path
 
-from omnimedia.media import MediaError
-from omnimedia.pipeline import Pipeline
+from deepfake_detector.media import MediaError
+from deepfake_detector.pipeline import Pipeline
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(prog="omnimedia", description="Score an image, video or audio file for manipulation.")
+    ap = argparse.ArgumentParser(
+        prog="deepfake_detector", description="Score an image, video or audio file for manipulation."
+    )
     ap.add_argument("file", type=Path)
     ap.add_argument("--out", type=Path, default=None, help="directory for evidence images (default: var/cli/<id>)")
     args = ap.parse_args()

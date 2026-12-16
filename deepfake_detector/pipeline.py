@@ -13,14 +13,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from omnimedia.config import get_settings
-from omnimedia.fusion import Fuser
-from omnimedia.media import MediaError, MediaInfo, probe
-from omnimedia.schemas import AnalysisReport, AudioResult, MediaSummary, Verdict, VisualResult
+from deepfake_detector.config import get_settings
+from deepfake_detector.fusion import Fuser
+from deepfake_detector.media import MediaError, MediaInfo, probe
+from deepfake_detector.schemas import AnalysisReport, AudioResult, MediaSummary, Verdict, VisualResult
 
 if TYPE_CHECKING:
-    from omnimedia.audio.analyze import AudioAnalyzer
-    from omnimedia.vision.analyze import VisualAnalyzer
+    from deepfake_detector.audio.analyze import AudioAnalyzer
+    from deepfake_detector.vision.analyze import VisualAnalyzer
 
 log = logging.getLogger(__name__)
 
@@ -55,7 +55,7 @@ class Pipeline:
     def visual(self) -> VisualAnalyzer:
         with self._lock:
             if self._visual is None:
-                from omnimedia.vision.analyze import VisualAnalyzer
+                from deepfake_detector.vision.analyze import VisualAnalyzer
 
                 self._visual = VisualAnalyzer(self.models_dir)
             return self._visual
@@ -64,7 +64,7 @@ class Pipeline:
     def audio(self) -> AudioAnalyzer:
         with self._lock:
             if self._audio is None:
-                from omnimedia.audio.analyze import AudioAnalyzer
+                from deepfake_detector.audio.analyze import AudioAnalyzer
 
                 self._audio = AudioAnalyzer(self.models_dir)
             return self._audio

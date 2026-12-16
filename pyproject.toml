@@ -1,5 +1,5 @@
 [project]
-name = "omnimedia"
+name = "deepfake-detector"
 version = "2.0.0"
 description = "Multimodal (image / video / audio) deepfake detection platform with calibrated late fusion"
 requires-python = ">=3.11,<3.13"
@@ -19,7 +19,7 @@ python_version = "3.12"
 ignore_missing_imports = true
 warn_unused_ignores = true
 check_untyped_defs = true
-packages = ["omnimedia"]
+packages = ["deepfake_detector"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

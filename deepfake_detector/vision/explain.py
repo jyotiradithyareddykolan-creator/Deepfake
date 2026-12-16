@@ -13,8 +13,8 @@ import cv2
 import numpy as np
 import torch
 
-from omnimedia.heads import LinearHead
-from omnimedia.vision.backbones import ImageBackbone
+from deepfake_detector.heads import LinearHead
+from deepfake_detector.vision.backbones import ImageBackbone
 
 
 def grad_cam(backbone: ImageBackbone, head: LinearHead, crop: np.ndarray) -> np.ndarray:

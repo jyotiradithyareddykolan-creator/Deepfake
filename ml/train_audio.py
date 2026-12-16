@@ -17,10 +17,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from deepfake_detector.heads import Calibrator, HeadArtifact
 from ml.common import C_GRID, SEED, environment, fit_head, fmt, write_json
 from ml.metrics import binary_report, eer, plot_reliability, plot_roc
 from ml.prepare_audio import WINDOW_S
-from omnimedia.heads import Calibrator, HeadArtifact
 
 
 def load(path: Path) -> dict[str, np.ndarray]:

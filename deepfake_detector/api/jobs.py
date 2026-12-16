@@ -17,8 +17,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
-from omnimedia.media import MediaError
-from omnimedia.pipeline import Pipeline
+from deepfake_detector.media import MediaError
+from deepfake_detector.pipeline import Pipeline
 
 log = logging.getLogger(__name__)
 

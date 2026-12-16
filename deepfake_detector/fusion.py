@@ -15,8 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
-from omnimedia.config import get_settings
-from omnimedia.schemas import FusionInfo
+from deepfake_detector.config import get_settings
+from deepfake_detector.schemas import FusionInfo
 
 EPS = 1e-6
 

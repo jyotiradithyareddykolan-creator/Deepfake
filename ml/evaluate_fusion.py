@@ -22,9 +22,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
+from deepfake_detector.fusion import DESCRIPTIONS, _logit, apply_rule
 from ml.common import SEED, fmt, write_json
 from ml.metrics import binary_report
-from omnimedia.fusion import DESCRIPTIONS, _logit, apply_rule
 
 SCENARIOS = {"real face + real voice": (0, 0), "fake face only": (1, 0), "fake voice only": (0, 1),
              "both fake": (1, 1)}

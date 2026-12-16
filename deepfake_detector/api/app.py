@@ -1,6 +1,6 @@
 """FastAPI application: upload -> background analysis -> poll for the report.
 
-Run:  uvicorn omnimedia.api.app:create_app --factory --port 8000
+Run:  uvicorn deepfake_detector.api.app:create_app --factory --port 8000
 Docs: http://127.0.0.1:8000/docs
 """
 
@@ -20,12 +20,12 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
-from omnimedia.api.jobs import JobManager
-from omnimedia.config import REPO_ROOT, Settings, get_settings
-from omnimedia.media import ALLOWED_EXTENSIONS, MediaError
-from omnimedia.pipeline import ModelUnavailable, Pipeline
+from deepfake_detector.api.jobs import JobManager
+from deepfake_detector.config import REPO_ROOT, Settings, get_settings
+from deepfake_detector.media import ALLOWED_EXTENSIONS, MediaError
+from deepfake_detector.pipeline import ModelUnavailable, Pipeline
 
-log = logging.getLogger("omnimedia")
+log = logging.getLogger("deepfake_detector")
 CHUNK = 1 << 20
 WEB_DIR = REPO_ROOT / "web"
 

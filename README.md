@@ -126,7 +126,7 @@ Requirements: Python 3.11 or 3.12 and FFmpeg on `PATH`.
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt --extra-index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m uvicorn omnimedia.api.app:create_app --factory --port 8000
+.\.venv\Scripts\python.exe -m uvicorn deepfake_detector.api.app:create_app --factory --port 8000
 ```
 
 Open http://127.0.0.1:8000 for the web app, or http://127.0.0.1:8000/docs for the API. The trained heads are
@@ -136,7 +136,7 @@ first start (about 1 GB).
 Command line, without the server:
 
 ```powershell
-.\.venv\Scripts\python.exe -m omnimedia path\to\video.mp4
+.\.venv\Scripts\python.exe -m deepfake_detector path\to\video.mp4
 ```
 
 ### API
@@ -165,25 +165,25 @@ Dataset sources, licences and split details are in [docs/DATASETS.md](docs/DATAS
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest            # unit, media, API and (if models exist) end-to-end tests
-.\.venv\Scripts\python.exe -m ruff check omnimedia ml tests
+.\.venv\Scripts\python.exe -m ruff check deepfake_detector ml tests
 .\.venv\Scripts\python.exe -m mypy
 ```
 
 ## Layout
 
 ```
-omnimedia/          inference library and API (no training code)
-  media.py          probing, validation, decoding
-  vision/           face detection, alignment, tracking, backbones, Grad-CAM, video analysis
-  audio/            features, speech windows, audio analysis
-  heads.py          trained head + calibration artifact format
-  fusion.py         late fusion rules
-  pipeline.py       end-to-end analysis -> AnalysisReport
-  api/              FastAPI app and background job manager
-ml/                 dataset preparation, training, evaluation
-web/                the web app (static HTML/CSS/JS served by the API)
-artifacts/models/   trained heads + model cards (small, committed)
-reports/            evaluation tables and figures (committed)
+deepfake_detector/    inference library and API (no training code)
+  media.py            probing, validation, decoding
+  vision/             face detection, alignment, tracking, backbones, Grad-CAM, video analysis
+  audio/              features, speech windows, audio analysis
+  heads.py            trained head + calibration artifact format
+  fusion.py           late fusion rules
+  pipeline.py         end-to-end analysis -> AnalysisReport
+  api/                FastAPI app and background job manager
+ml/                   dataset preparation, training, evaluation
+web/                  the web app (static HTML/CSS/JS served by the API)
+artifacts/models/     trained heads + model cards (small, committed)
+reports/              evaluation metrics and figures (committed)
 tests/
 ```
 

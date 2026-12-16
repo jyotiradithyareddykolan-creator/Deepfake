@@ -8,14 +8,14 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from omnimedia.config import get_settings
-from omnimedia.heads import Calibrator, HeadArtifact
-from omnimedia.media import SampledFrame, load_image_rgb, sample_frames
-from omnimedia.schemas import FaceEvidence, FrameScore, ModelInfo, TrackSummary, VisualResult
-from omnimedia.vision import explain
-from omnimedia.vision.aggregate import aggregate
-from omnimedia.vision.backbones import build_backbone
-from omnimedia.vision.faces import Face, FaceDetector, Track, align_crop, track_faces
+from deepfake_detector.config import get_settings
+from deepfake_detector.heads import Calibrator, HeadArtifact
+from deepfake_detector.media import SampledFrame, load_image_rgb, sample_frames
+from deepfake_detector.schemas import FaceEvidence, FrameScore, ModelInfo, TrackSummary, VisualResult
+from deepfake_detector.vision import explain
+from deepfake_detector.vision.aggregate import aggregate
+from deepfake_detector.vision.backbones import build_backbone
+from deepfake_detector.vision.faces import Face, FaceDetector, Track, align_crop, track_faces
 
 log = logging.getLogger(__name__)
 

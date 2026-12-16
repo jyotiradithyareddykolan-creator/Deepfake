@@ -18,11 +18,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
+from deepfake_detector.heads import Calibrator, HeadArtifact
+from deepfake_detector.vision.aggregate import AGGREGATIONS, aggregate
+from deepfake_detector.vision.backbones import BACKBONES
 from ml.common import C_GRID, SEED, environment, fit_head, fmt, write_json
 from ml.metrics import binary_report, plot_reliability, plot_roc
-from omnimedia.heads import Calibrator, HeadArtifact
-from omnimedia.vision.aggregate import AGGREGATIONS, aggregate
-from omnimedia.vision.backbones import BACKBONES
 
 BACKBONE_NAMES = {"effnet_b0": "timm/efficientnet_b0.ra_in1k (ImageNet), frozen",
                   "clip_vit_b16": "openai/clip-vit-base-patch16 vision tower, frozen"}

@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from omnimedia.config import get_settings
+from deepfake_detector.config import get_settings
 
 YUNET_FILE = "face_detection_yunet_2023mar.onnx"
 CROP_SIZE = 224

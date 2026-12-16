@@ -7,9 +7,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from omnimedia.audio.analyze import speech_windows
-from omnimedia.audio.features import center_crop, trim_silence
-from omnimedia.media import MediaError, load_audio, probe, sample_frames
+from deepfake_detector.audio.analyze import speech_windows
+from deepfake_detector.audio.features import center_crop, trim_silence
+from deepfake_detector.media import MediaError, load_audio, probe, sample_frames
 
 
 def test_probe_identifies_kinds(test_video: Path, silent_video: Path, speech_like_wav: Path, test_image: Path) -> None:

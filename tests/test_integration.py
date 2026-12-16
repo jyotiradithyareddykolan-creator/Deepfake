@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from omnimedia.config import REPO_ROOT, get_settings
-from omnimedia.pipeline import Pipeline
+from deepfake_detector.config import REPO_ROOT, get_settings
+from deepfake_detector.pipeline import Pipeline
 
 MODELS = get_settings().models_dir
 HEADS_PRESENT = all((MODELS / name / "card.json").exists() for name in ("vision_head", "audio_head"))

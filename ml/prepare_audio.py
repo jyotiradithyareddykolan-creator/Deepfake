@@ -25,7 +25,7 @@ import pyarrow.parquet as pq
 import soundfile as sf
 import torch
 
-from omnimedia.audio.features import SR, Wav2Vec2Embedder, center_crop, spectral_stats, trim_silence
+from deepfake_detector.audio.features import SR, Wav2Vec2Embedder, center_crop, spectral_stats, trim_silence
 
 WINDOW_S = 2.0  # must match Settings.audio_window_s
 

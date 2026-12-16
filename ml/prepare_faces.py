@@ -1,6 +1,6 @@
 """Extract aligned face crops from the FF++ subset and cache backbone embeddings.
 
-Uses exactly the inference code path (omnimedia.media.sample_frames, FaceDetector, align_crop) so that
+Uses exactly the inference code path (deepfake_detector.media.sample_frames, FaceDetector, align_crop) so that
 training and serving preprocessing cannot drift apart.
 
 Output: data/features/vision/<split>.npz
@@ -19,9 +19,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from omnimedia.media import sample_frames
-from omnimedia.vision.backbones import build_backbone
-from omnimedia.vision.faces import FaceDetector, align_crop
+from deepfake_detector.media import sample_frames
+from deepfake_detector.vision.backbones import build_backbone
+from deepfake_detector.vision.faces import FaceDetector, align_crop
 
 FRAMES_PER_VIDEO = 8
 

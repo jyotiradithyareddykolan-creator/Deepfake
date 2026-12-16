@@ -143,3 +143,19 @@ def test_limitations_only_name_channels_that_were_assessed() -> None:
 
     voice = AudioResult(status="analyzed", p_fake=0.2, speech_s=10.0)
     assert any(line.startswith("Only the voice was assessed") for line in Pipeline._limitations(video, no_face, voice))
+
+
+def test_brief_false_detections_do_not_count_as_extra_faces() -> None:
+    from omnimedia.media import MediaInfo
+    from omnimedia.pipeline import Pipeline
+    from omnimedia.schemas import TrackSummary, VisualResult
+
+    video = MediaInfo(kind="video", has_audio=False)
+    presenter = TrackSummary(track_id=0, frames=32, p_fake=0.07, logit_std=0.97)
+    hand = TrackSummary(track_id=1, frames=2, p_fake=0.92, logit_std=0.18, used=False)
+    vis = VisualResult(status="analyzed", p_fake=0.07, frames_sampled=32, frames_with_face=32,
+                       tracks=[presenter, hand])
+    assert not any("Several faces" in line for line in Pipeline._limitations(video, vis, None))
+
+    hand.used = True
+    assert any("Several faces" in line for line in Pipeline._limitations(video, vis, None))

@@ -252,11 +252,19 @@ function renderVisual(vis, media, t) {
     }
     sec.append(grid);
   }
-  if (vis.tracks.length > 1) {
+  const used = vis.tracks.filter((tr) => tr.used !== false);
+  const brief = vis.tracks.filter((tr) => tr.used === false);
+  if (used.length > 1) {
     sec.append(h("table", { class: "tracks" },
       h("thead", {}, h("tr", {}, h("th", {}, "Face"), h("th", {}, "Frames"), h("th", {}, "Score"), h("th", {}, "Frame-to-frame spread"))),
-      h("tbody", {}, vis.tracks.map((tr) => h("tr", {}, h("td", {}, `Person ${tr.track_id + 1}`), h("td", { class: "n" }, tr.frames),
+      h("tbody", {}, used.map((tr, i) => h("tr", {}, h("td", {}, `Person ${i + 1}`), h("td", { class: "n" }, tr.frames),
         h("td", { class: "n" }, pct(tr.p_fake)), h("td", { class: "n" }, tr.logit_std.toFixed(2)))))));
+  }
+  if (brief.length && media.kind === "video") {
+    const n = brief.reduce((a, tr) => a + tr.frames, 0);
+    sec.append(h("p", { class: "note" },
+      `Something face-like was also detected briefly (${n} of ${vis.frames_sampled} sampled frames). `,
+      "It was too brief to count towards the score and is often a false detection, such as a hand or a face in the background."));
   }
   return sec;
 }

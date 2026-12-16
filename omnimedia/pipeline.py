@@ -176,7 +176,7 @@ class Pipeline:
             out.append(FACE_LIMITATION)  # also explains a "no face" result: other content is out of scope
         if audio and audio.status == "analyzed":
             out.append(VOICE_LIMITATION)
-        if visual and visual.status == "analyzed" and len(visual.tracks) > 1:
+        if visual and visual.status == "analyzed" and sum(t.used for t in visual.tracks) > 1:
             out.append("Several faces were found; the overall visual score is driven by the most suspicious "
                        "persistent face, which raises the chance of a false alarm.")
         if visual and visual.status == "analyzed" and visual.frames_with_face < max(4, visual.frames_sampled // 3):

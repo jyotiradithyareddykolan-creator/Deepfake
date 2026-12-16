@@ -63,6 +63,8 @@ def test_real_face_video_produces_evidence(pipeline: Pipeline, tmp_path: Path, l
     r = pipeline.analyze(video, "d" * 32, video.name, tmp_path, "/results/x")
     assert r.visual is not None and r.visual.status == "analyzed"
     assert r.visual.frames_with_face > 0 and r.visual.evidence
+    used = [t for t in r.visual.tracks if t.used]
+    assert used and r.visual.p_fake == max(t.p_fake for t in used)  # brief tracks never decide the score
     for e in r.visual.evidence:
         assert (tmp_path / Path(e.crop_url).name).exists()
         assert e.heatmap_url and (tmp_path / Path(e.heatmap_url).name).exists()

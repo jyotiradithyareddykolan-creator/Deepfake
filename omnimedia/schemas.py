@@ -42,6 +42,7 @@ class TrackSummary(BaseModel):
     frames: int
     p_fake: float
     logit_std: float  # frame-to-frame variability of the raw logit within the track
+    used: bool = True  # False: seen too briefly to count towards the video score (often a false detection)
 
 
 class VisualResult(BaseModel):

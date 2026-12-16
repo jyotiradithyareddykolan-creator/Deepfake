@@ -116,6 +116,8 @@ class VisualAnalyzer:
                                           logit_std=float(np.std(raw[ks]))))
         eligible = [t for t in summaries if t.frames >= MIN_TRACK_COVERAGE * with_face] or \
             [max(summaries, key=lambda t: t.frames)]
+        for t in summaries:
+            t.used = t in eligible
         video_p = max(t.p_fake for t in eligible)
         decisive = max(eligible, key=lambda t: t.p_fake).track_id
 

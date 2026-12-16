@@ -9,6 +9,26 @@ and per-window voice scores over a spectrogram.
 The models are trained and evaluated in this repository from public datasets, and the numbers below
 come from data the models never saw while being trained or tuned.
 
+## What it looks like
+
+<!-- DEMO VIDEO: on GitHub, edit this file and drag the .mp4 here; GitHub replaces this line with the video link. -->
+
+A deepfake from the FaceForensics++ test split (never seen in training). Every sampled frame scores high, and the
+heat maps show which parts of the face moved the score:
+
+![Result for a face-swapped video](docs/images/result-fake-video.png)
+
+<table>
+<tr>
+<td width="50%"><b>A real video from the same test split.</b> One frame scores 77%, but the video as a whole is 7%: averaging over frames keeps a single odd frame from deciding the verdict.<br><br><img src="docs/images/result-real-video.png" alt="Result for a real video"></td>
+<td width="50%"><b>A synthetic voice (ASVspoof 2019, attack A17).</b> Each 2-second window of speech is scored and drawn under the spectrogram.<br><br><img src="docs/images/result-fake-voice.png" alt="Result for a synthetic voice"></td>
+</tr>
+<tr>
+<td width="50%"><b>Upload page.</b><br><br><img src="docs/images/upload.png" alt="Upload page"></td>
+<td width="50%"><b>Model page</b>, with the test-set numbers shown in the app.<br><br><img src="docs/images/models.png" alt="Model performance page"></td>
+</tr>
+</table>
+
 ## Results
 
 All numbers are on test data scored once, after every choice was made on validation data.

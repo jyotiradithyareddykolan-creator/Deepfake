@@ -139,8 +139,6 @@ Command line, without the server:
 .\.venv\Scripts\python.exe -m omnimedia path\to\video.mp4
 ```
 
-Docker is optional: `docker build -t deepfake-detection . && docker run -p 8000:8000 deepfake-detection`.
-
 ### API
 
 | Method | Path | Purpose |

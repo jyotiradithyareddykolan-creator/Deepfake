@@ -14,6 +14,9 @@ htmlcov/
 data/
 runs/
 var/
+# Training by-products (training curves and text tables)
+reports/*/curves.png
+reports/*/table.md
 *.parquet
 *.mp4
 *.wav
@@ -28,10 +31,6 @@ var/
 
 # Environment
 .env
-
-# Frontend
-frontend/node_modules/
-frontend/dist/
 
 # OS / editors
 .DS_Store
